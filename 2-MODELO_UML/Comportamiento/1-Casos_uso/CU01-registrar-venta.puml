@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+!theme aws-orange
+
+actor Vendedor
+
+package "Sistema SYS-PROFAR" {
+  usecase "Registrar Venta" as UC1
+  usecase "Registrar Auditoría" as UC2
+  usecase "Generar Comprobante" as UC3
+  usecase "Consultar/Validar Stock" as UC4
+  usecase "Autenticar Usuario" as UC5
+}
+
+Vendedor --> UC1
+
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC4 : <<include>>
+UC1 ..> UC5 : <<include>>
+
+@enduml
